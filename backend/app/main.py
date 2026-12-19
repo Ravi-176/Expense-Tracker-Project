@@ -10,13 +10,8 @@ from app.config import CORS_ORIGINS
 from app.database import Base, engine, get_db
 
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)
-    yield
 
-
-app = FastAPI(title="Expense Tracker API", lifespan=lifespan)
+app = FastAPI(title="Expense Tracker API")
 
 app.add_middleware(
     CORSMiddleware,
