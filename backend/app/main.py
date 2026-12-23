@@ -1,5 +1,5 @@
 from contextlib import asynccontextmanager
-from app.routers import auth,expenses
+from app.routers import auth,expenses,analytics
 
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,7 +23,7 @@ app.add_middleware(
 )
 app.include_router(auth.router)
 app.include_router(expenses.router)
-
+app.include_router(analytics.router)
 @app.get("/")
 def root():
     return {"message": "Expense Tracker API is running"}
