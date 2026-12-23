@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from app.routers import auth,expenses
 
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,7 +21,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
+app.include_router(auth.router)
+app.include_router(expenses.router)
 
 @app.get("/")
 def root():
