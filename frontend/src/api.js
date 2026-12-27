@@ -12,4 +12,23 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+api.interceptors.response.use(
+  (res) => res,
+  (err) => {
+    const isLoginCall = err.config?.url?.includes("/auth/login");
+    if (err.response?.status === 401 && !isLoginCall) {
+      localStorage.removeItem("token");
+      window.location.href = "/login";
+    }
+    return Promise.reject(err);
+  }
+);
+
+export function errorMessage(err, fallback = "Something went wrong") {
+  const detail = err.response?.data?.detail;
+  if (typeof detail === "string") return detail;
+  if (Array.isArray(detail)) return detail.map((d) => d.msg).join(", ");
+  return fallback;
+}
+
 export default api;
