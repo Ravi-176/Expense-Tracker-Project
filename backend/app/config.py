@@ -4,5 +4,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL","sqlite:///./expenses.db")
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 SECRET_KEY = os.getenv("SECRET_KEY","my-secret-key")
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS","http://localhost:5173").split(",")]
